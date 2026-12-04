@@ -1,0 +1,5 @@
+# Progress
+
+The starting prototype is v0.2 at Git commit `bc4f61c`. The campaign now has a runnable cloud validation workflow, a save module that handles legacy and damaged data, and steering cleanup for touch release and focus loss. The expedition HUD presents the extraction or boss objective, hull, caches and rescue count. Last Stand gives the Overlord its own encounter by ending regular waves when it spawns.
+
+Vertical-slice work has begun with the HUD and final encounter pacing. Mason still needs production modeling, material and rig work. Road to Safehouse still needs authored environments, encounter variety and device play-testing. See [ROADMAP.md](ROADMAP.md), [TEST_REPORT.md](TEST_REPORT.md) and [BUG_TRACKER.md](BUG_TRACKER.md).

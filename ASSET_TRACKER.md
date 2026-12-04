@@ -1,0 +1,16 @@
+# Asset tracker
+
+All 44 GLBs imported in Godot and converted to editable Blender scenes. Expedition assets loaded from active preloads are marked below. The available geometry is static prototype work. Production UVs, textures, rigs, skinning and animations remain open for the character and enemy rosters.
+
+| Family | Assets | Current use |
+| --- | --- | --- |
+| Crew | Mason, Elena, Rex, Nova, Blaze | All five preloaded. Mason is the refined blockout. |
+| Infected | Walker, Runner, Bruiser, Spitter, Crawler, Screamer, Bomber, Stalker, Armored, Leaper, Spore Caster, Overlord | All twelve preloaded. Last Stand exercises Overlord. |
+| Active vehicles | Pickup, Scout | Starter and escort in each expedition. |
+| Planned vehicles | Advanced Rover, Armored Transport, Battle Truck, Command RV, Medical Van, Mobile Fortress, Repair Truck, Supply Truck | Static GLBs. Garage upgrades currently affect stats. |
+| Settlement | Clinic, Farm, Garage, Housing, HQ, Power, Radio, Research, Storage, Watchtower, Workshop | Static GLBs. Headquarters currently uses a menu. |
+| Roadside props | Barrier, Concrete Wall, Container, Crate, Road, Supply Cache | Supply Cache is active. The road and other roadside scenery are generated in gameplay. |
+| Audio | Pickup, Shot | Two original synthesized prototype cues loaded by the game. |
+| Artwork | Interface, Mason, Roster, World | Four concept reference boards. Production portraits, icons and branding remain planned. |
+
+The Blender conversion batch writes editable copies to a sibling directory. The tracked originals remain the GLBs. See [asset licenses](licenses/ASSET_LICENSES.md) for provenance and [third-party notices](licenses/THIRD_PARTY_NOTICES.md) for tooling.

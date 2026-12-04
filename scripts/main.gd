@@ -6,6 +6,7 @@ const WALKER = preload("res://assets/enemies/walker.glb")
 const RUNNER = preload("res://assets/enemies/runner.glb")
 const BRUISER = preload("res://assets/enemies/bruiser.glb")
 const CACHE = preload("res://assets/environments/supply_cache.glb")
+const CampaignProfile = preload("res://scripts/campaign_profile.gd")
 var player: Node3D
 var escort: Node3D
 var camera: Camera3D
@@ -24,9 +25,9 @@ var wedge: bool = false
 var ended: bool = false
 var hud: Label
 var health: ProgressBar
-var banner: Label
+var objective: Label
+var convoy_status: Label
 var rng := RandomNumberGenerator.new()
-const SAVE_PATH = "user://convoy_campaign_v2.json"
 const HERO_NAMES = ["Mason", "Elena", "Rex", "Nova", "Blaze"]
 const HERO_SCENES = [preload("res://assets/characters/mason.glb"), preload("res://assets/characters/elena.glb"), preload("res://assets/characters/rex.glb"), preload("res://assets/characters/nova.glb"), preload("res://assets/characters/blaze.glb")]
 const HERO_ABILITIES = ["Rally", "Triage", "Repair", "Recon", "Guard"]
@@ -35,7 +36,7 @@ const MISSION_LENGTHS = [260.0, 340.0, 420.0]
 const ENEMY_SCENES = [WALKER, RUNNER, BRUISER, preload("res://assets/enemies/spitter.glb"), preload("res://assets/enemies/crawler.glb"), preload("res://assets/enemies/screamer.glb"), preload("res://assets/enemies/bomber.glb"), preload("res://assets/enemies/stalker.glb"), preload("res://assets/enemies/armored.glb"), preload("res://assets/enemies/leaper.glb"), preload("res://assets/enemies/spore_caster.glb"), preload("res://assets/enemies/overlord.glb")]
 const ENEMY_SPEED = [3.2, 5.2, 2.0, 2.5, 4.0, 2.6, 3.3, 4.6, 2.8, 5.6, 2.2, 2.4]
 const ENEMY_HP = [2.0, 1.0, 5.0, 3.0, 2.0, 3.0, 3.0, 2.0, 6.0, 3.0, 4.0, 24.0]
-var profile: Dictionary = {"salvage": 0, "unlocked": 0, "armor": 0, "firepower": 0, "crew": 0, "selected": 0, "mission": 0}
+var profile: Dictionary
 var mission: int = 0
 var hero: int = 0
 var max_hp: float = 100.0
@@ -50,6 +51,7 @@ var ability_button: Button
 var menu: PanelContainer
 var menu_body: VBoxContainer
 var ui_root: Control
+var combat_hud: Control
 var leader: Node3D
 var shots: AudioStreamPlayer
 var pickup_sound: AudioStreamPlayer
@@ -61,7 +63,7 @@ var rescue_nodes: Array[Node3D] = []
 var rescued: int = 0
 
 func _ready() -> void:
-	load_profile()
+	profile = CampaignProfile.read()
 	mission = int(profile["mission"])
 	hero = int(profile["selected"])
 	mission_length = MISSION_LENGTHS[mission]
@@ -193,7 +195,7 @@ func _physics_process(delta: float) -> void:
 	for segment in terrain:
 		if segment.position.z > player.position.z + 40: segment.position.z -= 192
 	spawn_timer -= delta
-	if spawn_timer <= 0 and enemies.size() < 18 and distance < mission_length:
+	if spawn_timer <= 0 and enemies.size() < 18 and distance < mission_length and not boss_spawned:
 		spawn_enemy()
 		spawn_timer = maxf(0.45,1.35-distance/450.0)
 	var closest := -1
@@ -290,26 +292,45 @@ func build_hud() -> void:
 	layer.add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	combat_hud = Control.new()
+	root.add_child(combat_hud)
+	combat_hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	combat_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	combat_hud.hide()
 	var panel := ColorRect.new()
-	panel.color = Color(0.07,0.10,0.12,0.9)
-	panel.position = Vector2(0,0)
-	panel.size = Vector2(540,108)
+	panel.color = Color("151c20eb")
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(panel)
+	combat_hud.add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	panel.offset_bottom = 133
 	hud = Label.new()
-	hud.position = Vector2(18,12)
+	hud.position = Vector2(18,10)
 	hud.add_theme_font_size_override("font_size",20)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(hud)
+	combat_hud.add_child(hud)
+	objective = Label.new()
+	objective.position = Vector2(18,42)
+	objective.add_theme_font_size_override("font_size",18)
+	objective.add_theme_color_override("font_color",Color("efb35b"))
+	objective.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	combat_hud.add_child(objective)
+	convoy_status = Label.new()
+	convoy_status.position = Vector2(18,73)
+	convoy_status.add_theme_font_size_override("font_size",18)
+	convoy_status.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	combat_hud.add_child(convoy_status)
 	health = ProgressBar.new()
-	health.position = Vector2(18,76)
-	health.size = Vector2(504,18)
 	health.show_percentage = false
 	health.max_value = max_hp
 	health.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(health)
+	combat_hud.add_child(health)
+	health.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	health.offset_left = 18
+	health.offset_right = -18
+	health.offset_top = 106
+	health.offset_bottom = 120
 	var bottom := HBoxContainer.new()
-	root.add_child(bottom)
+	combat_hud.add_child(bottom)
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.offset_top = -90
 	bottom.offset_bottom = -14
@@ -332,20 +353,14 @@ func build_hud() -> void:
 	ability_button.pressed.connect(use_ability)
 	var pause := Button.new()
 	pause.text = "II"
-	pause.position = Vector2(470,110)
-	pause.size = Vector2(58,48)
-	root.add_child(pause)
+	pause.tooltip_text = "Pause expedition"
+	combat_hud.add_child(pause)
+	pause.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	pause.offset_left = -70
+	pause.offset_right = -12
+	pause.offset_top = 141
+	pause.offset_bottom = 189
 	pause.pressed.connect(toggle_pause)
-	banner = Label.new()
-	banner.text = ""
-	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	banner.add_theme_font_size_override("font_size",34)
-	banner.add_theme_color_override("font_color",Color("ffd56b"))
-	banner.add_theme_color_override("font_outline_color",Color.BLACK)
-	banner.add_theme_constant_override("outline_size",8)
-	root.add_child(banner)
-	banner.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
-	banner.visible = false
 
 func make_button(parent: Control, text: String) -> Button:
 	var button := Button.new()
@@ -357,33 +372,20 @@ func make_button(parent: Control, text: String) -> Button:
 	return button
 
 func update_hud() -> void:
-	hud.text = "%s  |  %s\n%d / %d m   Salvage %d   Rescued %d" % [MISSION_NAMES[mission],HERO_NAMES[hero],int(distance),int(mission_length),supplies,rescued]
+	hud.text = "%s  |  %s" % [MISSION_NAMES[mission], HERO_NAMES[hero]]
+	var task := "Reach the extraction point"
+	if mission == 2 and boss_spawned and not boss_defeated:
+		task = "Defeat the Overlord"
+	objective.text = "%s   %d / %d m" % [task, int(minf(distance, mission_length)), int(mission_length)]
+	convoy_status.text = "Hull %d/%d   Caches %d   Rescued %d" % [ceili(maxf(0.0, hp)), int(max_hp), supplies, rescued]
 	ability_button.text = "%ds" % ceili(ability_cd) if ability_cd > 0 else HERO_ABILITIES[hero]
 	ability_button.disabled = ability_cd > 0
 	health.value = maxf(0,hp)
 
-func load_profile() -> void:
-	if FileAccess.file_exists(SAVE_PATH):
-		var f := FileAccess.open(SAVE_PATH,FileAccess.READ)
-		if f != null:
-			var loaded: Variant = JSON.parse_string(f.get_as_text())
-			if loaded is Dictionary:
-				for key in profile.keys():
-					profile[key] = int(loaded.get(key,profile[key]))
-	profile["salvage"] = maxi(0,int(profile["salvage"]))
-	for key in ["armor","firepower"]:
-		profile[key] = clampi(int(profile[key]),0,5)
-	profile["crew"] = clampi(int(profile["crew"]),0,4)
-	profile["unlocked"] = clampi(int(profile["unlocked"]),0,2)
-	profile["selected"] = clampi(int(profile["selected"]),0,int(profile["crew"]))
-	profile["mission"] = clampi(int(profile["mission"]),0,int(profile["unlocked"]))
-
 func save_profile() -> void:
-	var f := FileAccess.open(SAVE_PATH,FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify(profile))
-	else:
-		push_warning("Campaign save failed")
+	var status := CampaignProfile.write(profile)
+	if status != OK:
+		push_warning("Campaign save failed: " + error_string(status))
 
 func menu_label(value: String, size_px: int = 20) -> Label:
 	var lbl := Label.new()
@@ -401,6 +403,7 @@ func menu_button(value: String, action: Callable, locked: bool = false) -> Butto
 	return btn
 
 func new_menu() -> void:
+	combat_hud.hide()
 	if is_instance_valid(menu):
 		ui_root.remove_child(menu)
 		menu.queue_free()
@@ -490,19 +493,16 @@ func buy_upgrade(key: String, cost: int, cap: int) -> void:
 	get_tree().reload_current_scene()
 
 func start_run() -> void:
-	hold_left = false
-	hold_right = false
+	reset_steering()
 	started = true
 	menu.hide()
+	combat_hud.show()
 
 func toggle_pause() -> void:
 	if not started or ended:
 		return
 	paused_run = not paused_run
-	hold_left = false
-	hold_right = false
-	drag_steer = 0.0
-	touch_id = -1
+	reset_steering()
 	if paused_run:
 		new_menu()
 		menu_label("EXPEDITION PAUSED",30)
@@ -510,6 +510,7 @@ func toggle_pause() -> void:
 		menu_button("ABANDON / HEADQUARTERS",func(): get_tree().reload_current_scene())
 	else:
 		menu.hide()
+		combat_hud.show()
 
 func use_ability() -> void:
 	if not started or ended or paused_run or ability_cd > 0:
@@ -524,6 +525,7 @@ func use_ability() -> void:
 
 func finish_run(won: bool) -> void:
 	ended = true
+	reset_steering()
 	var reward: int = supplies + rescued*3 + int(kills/4.0) + (8 if won else 0)
 	profile["salvage"] = int(profile["salvage"]) + reward
 	if won:
@@ -548,6 +550,22 @@ func setup_audio() -> void:
 	pickup_sound.volume_db = -12
 	add_child(pickup_sound)
 
+func reset_steering() -> void:
+	hold_left = false
+	hold_right = false
+	drag_steer = 0.0
+	touch_id = -1
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		reset_steering()
+
+func _input(event: InputEvent) -> void:
+	# The release may land over a button that consumes GUI events.
+	if event is InputEventScreenTouch and not event.pressed and event.index == touch_id:
+		touch_id = -1
+		drag_steer = 0.0
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not started or paused_run or ended:
 		return
@@ -556,9 +574,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if touch.pressed and touch_id == -1:
 			touch_id = touch.index
 			touch_origin = touch.position.x
-		elif not touch.pressed and touch.index == touch_id:
-			touch_id = -1
-			drag_steer = 0.0
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
 		if drag.index == touch_id:

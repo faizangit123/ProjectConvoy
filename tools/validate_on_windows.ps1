@@ -6,4 +6,8 @@ $log = Join-Path $root 'validation.log'
 $importCode = $LASTEXITCODE
 & $GodotExe --headless --path $root --quit-after 120 2>&1 | Tee-Object -FilePath $log -Append
 $runCode = $LASTEXITCODE
-if ($importCode -ne 0 -or $runCode -ne 0 -or (Select-String -Path $log -Pattern 'SCRIPT ERROR|Parse Error|ERROR:')) { Write-Host 'Validation found errors. Share validation.log.' -ForegroundColor Red } else { Write-Host 'Import and startup log has no matching errors. Play-test all missions separately.' -ForegroundColor Green }
+if ($importCode -ne 0 -or $runCode -ne 0 -or (Select-String -Path $log -Pattern 'SCRIPT ERROR|Parse Error|ERROR:')) {
+    Write-Host 'Validation found errors. Share validation.log.' -ForegroundColor Red
+    exit 1
+}
+Write-Host 'Import and startup log has no matching errors. Play-test all missions separately.' -ForegroundColor Green
