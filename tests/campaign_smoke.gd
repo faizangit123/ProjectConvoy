@@ -85,7 +85,7 @@ func run() -> void:
 		for tick in range(25):
 			await physics_frame
 		check(rest.angle_to(skeleton.get_bone_pose_rotation(arm)) > 0.5, "Rally visibly raises Mason's arm")
-	check(game.ability_button.text.begins_with("Rally "), "HUD identifies the active Rally buff")
+	check(game.ability_button.text.begins_with("Rally\nActive "), "HUD identifies the active Rally buff")
 	game.toggle_pause()
 	var paused_pose: float = game.rally_animation.current_animation_position
 	var paused_distance: float = game.distance
@@ -93,6 +93,16 @@ func run() -> void:
 	await physics_frame
 	check(game.distance == paused_distance and game.paused_run, "pause stops the convoy")
 	check(game.rally_animation.current_animation_position == paused_pose, "Rally pose pauses with the expedition")
+	game.toggle_pause()
+	game.ability_time = STEP / 2.0
+	game._physics_process(STEP)
+	check(game.ability_button.disabled and game.ability_button.text.begins_with("Rally\nReady in "),
+			"HUD labels Rally's cooldown after the buff ends")
+	game.ability_cd = STEP / 2.0
+	game._physics_process(STEP)
+	check(not game.ability_button.disabled and game.ability_button.text == "Rally",
+			"Rally becomes available when the cooldown ends")
+	game.toggle_pause()
 	check(press(game, "ABANDON"), "abandon returns to headquarters")
 	await scene_changed
 	game = current_scene

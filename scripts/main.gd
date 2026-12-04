@@ -402,8 +402,8 @@ func update_hud() -> void:
 	objective.text = "%s   %d / %d m" % [task, int(minf(distance, mission_length)), int(mission_length)]
 	convoy_status.text = "Hull %d/%d   Caches %d   Rescued %d" % [ceili(maxf(0.0, hp)), int(max_hp), supplies, rescued]
 	ability_button.text = "%ds" % ceili(ability_cd) if ability_cd > 0 else HERO_ABILITIES[hero]
-	if hero == 0 and ability_time > 0.0:
-		ability_button.text = "Rally %ds" % ceili(ability_time)
+	if hero == 0 and ability_cd > 0.0:
+		ability_button.text = "Rally\nActive %ds" % ceili(ability_time) if ability_time > 0.0 else "Rally\nReady in %ds" % ceili(ability_cd)
 	ability_button.disabled = ability_cd > 0
 	health.value = maxf(0,hp)
 
