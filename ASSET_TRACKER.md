@@ -14,3 +14,5 @@ All 44 GLBs imported in Godot and converted to editable Blender scenes. Expediti
 | Artwork | Interface, Mason, Roster, World | Four concept reference boards. Production portraits, icons and branding remain planned. |
 
 The Blender conversion batch writes editable copies to a sibling directory. The tracked originals remain the GLBs. See [asset licenses](licenses/ASSET_LICENSES.md) for provenance and [third-party notices](licenses/THIRD_PARTY_NOTICES.md) for tooling.
+
+All 44 GLBs use corrected linear glTF base-color factors derived from the original palette. Mason’s nonmetal surfaces use zero metallic response.

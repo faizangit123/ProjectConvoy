@@ -21,3 +21,5 @@ Validated with Godot 4.7.2 and Blender 4.3.2 on x86-64 Linux.
 The campaign automation used deterministic steering, Wedge, available crew abilities and one level each of armor and firepower after the first victory. The last expedition cleared the Overlord gate.
 
 Windows PowerShell validation, manual portrait rendering and touch sessions, Android export, and physical-device performance remain unrun. The combat assertions cover gameplay and save behavior. Visual quality, touch ergonomics and animation require separate play-testing.
+
+A 405 × 720 Godot Compatibility renderer capture reproduced the washed-out vehicles. After correcting the glTF color factors and lowering scene lighting, a second capture showed a red pickup, dark wheels, tan escort and orange cache. The 50 campaign assertions also passed with these assets.

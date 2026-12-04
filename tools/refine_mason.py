@@ -1,12 +1,13 @@
 """Original procedural character prototype; run with numpy + trimesh. Not a sculpt or skinned character."""
 from pathlib import Path
+from asset_palette import gltf_rgba
 import math, numpy as np, trimesh as tm
 from trimesh.transformations import rotation_matrix
 ROOT=Path(__file__).resolve().parents[1]
 s=tm.Scene()
 colors={'skin':'b98262','shade':'8c5c46','hair':'352b26','cloth':'4d5545','shirt':'a6987e','pants':'353c42','leather':'76563e','metal':'69727a','rubber':'252a2c','scarf':'ad4a37','accent':'d69b4c','eye':'e8ddc7','pupil':'302d2a'}
 def mesh(n,m,p,c):
- m.apply_translation(p); c=colors.get(c,c); rgba=[int(c[i:i+2],16) for i in (0,2,4)]+[255]; m.visual=tm.visual.TextureVisuals(material=tm.visual.material.PBRMaterial(name=c,baseColorFactor=rgba,roughnessFactor=.86)); s.add_geometry(m,node_name=n,geom_name=n)
+ m.apply_translation(p); c=colors.get(c,c); rgba=gltf_rgba(c); m.visual=tm.visual.TextureVisuals(material=tm.visual.material.PBRMaterial(name=c,baseColorFactor=rgba,metallicFactor=.12 if c==colors["metal"] else 0.0,roughnessFactor=.86)); s.add_geometry(m,node_name=n,geom_name=n)
 def ell(n,p,d,c,sub=2):
  m=tm.creation.icosphere(subdivisions=sub); m.apply_scale(np.array(d)/2); mesh(n,m,p,c)
 def box(n,p,d,c,r=.025):

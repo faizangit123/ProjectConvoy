@@ -1,11 +1,12 @@
 """Generate original, static GLB blockouts. Requires numpy and trimesh; no external art."""
 from pathlib import Path
+from asset_palette import gltf_rgba
 import math, numpy as np, trimesh as tm
 from trimesh.transformations import rotation_matrix
 ROOT=Path(__file__).resolve().parents[1]/'assets'
 COL={'skin':'ba8767','cloth':'424e48','dark':'333940','metal':'68747b','rubber':'24272b','sand':'b49b72','orange':'db8334','red':'a94f41','white':'e8e0ce','glass':'628c9b','infected':'888d68','violet':'776488','green':'6f8b56'}
 def rgba(c):
- c=COL.get(c,c); return [int(c[i:i+2],16) for i in (0,2,4)]+[255]
+ return gltf_rgba(COL.get(c,c))
 def add(s,n,m,p,c,rot=None):
  if rot is not None:m.apply_transform(rot)
  m.apply_translation(p);m.visual=tm.visual.TextureVisuals(material=tm.visual.material.PBRMaterial(name=c,baseColorFactor=rgba(c),metallicFactor=0.12 if c=='metal' else 0,roughnessFactor=.83));s.add_geometry(m,node_name=n,geom_name=n)

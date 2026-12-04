@@ -5,3 +5,4 @@
 *.zip
 .env
 *.keystore
+__pycache__/

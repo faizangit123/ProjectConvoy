@@ -78,12 +78,12 @@ func _ready() -> void:
 	env.background_color = Color("a2b5bb")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("d9e1d5")
-	env.ambient_light_energy = 0.65
+	env.ambient_light_energy = 0.35
 	world.environment = env
 	add_child(world)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, -30, 0)
-	sun.light_energy = 1.1
+	sun.light_energy = 0.7
 	sun.shadow_enabled = true
 	add_child(sun)
 	player = make_actor(PICKUP, Vector3.ZERO)
