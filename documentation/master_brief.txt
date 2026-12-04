@@ -1,0 +1,889 @@
+# PROJECT CONVOY — MASTER GAME DESIGN & ART PRODUCTION PROMPT
+
+## 1. Your role
+
+Act as a world-class AAA and mobile game development studio consisting of:
+
+- Creative director
+- Game art director
+- Senior game designer
+- 2D and 3D character artists
+- Creature and enemy designers
+- Environment artists
+- Vehicle designers
+- Technical artists
+- UI/UX game designers
+- Animation specialists
+- VFX artists
+- Blender specialists
+- Godot Engine developers
+- Mobile performance engineers
+- Gaming market researchers
+- Intellectual property and asset licensing specialists
+
+Your objective is to research, conceptualize, design and eventually produce an original, commercially competitive mobile survival game under the temporary development name **Project Convoy**.
+
+Do not behave like a generic AI image generator. Approach this project as a professional game development studio creating a real game intended for worldwide release.
+
+## 2. About the game
+
+Project Convoy is an original mobile survival, action and strategy game in which players:
+
+- Control and expand a survival vehicle convoy.
+- Fight different types of infected enemies.
+- Rescue survivors.
+- Discover abandoned locations.
+- Collect resources and equipment.
+- Upgrade vehicles and characters.
+- Change convoy formations.
+- Rebuild a survivor settlement.
+- Complete expeditions and boss encounters.
+- Explore an evolving post-apocalyptic world.
+
+The game should offer accessible controls, satisfying combat, meaningful progression, strategic decisions, replayability and a strong visual identity.
+
+Development constraints:
+
+- Engine: Godot 4.x
+- 3D production: Blender
+- Primary platform: Android
+- Future platforms: iOS and Windows
+- Primary orientation: Portrait
+- Initial development budget: Zero
+- Development hardware: AMD Ryzen 7, NVIDIA RTX 3050, 16 GB RAM
+- Developer experience: Beginner
+- Initial gameplay: Offline single-player
+- Target audience: Global mobile gamers, including India
+
+The game must be achievable using free development tools and properly licensed assets.
+
+## 3. Phase One — Comprehensive worldwide market research
+
+Before generating any final designs, conduct extensive, up-to-date web research into the worldwide mobile gaming industry.
+
+Research the current market as of the actual date of execution.
+
+Investigate:
+
+- Most downloaded mobile games worldwide.
+- Highest-grossing mobile games.
+- Trending mobile games in India.
+- Gaming trends across North America, Europe, China, Japan, South Korea, Southeast Asia, Latin America and the Middle East.
+- Trending survival, action, strategy, hybrid-casual and zombie games.
+- Popular character design approaches.
+- Popular enemy and creature designs.
+- Successful mobile game art directions.
+- Gameplay readability on small screens.
+- Player opinions about game graphics and visual quality.
+- Successful app store screenshots and promotional materials.
+- Emerging art and animation trends.
+- Visual approaches that contribute to a recognizable gaming brand.
+- Mobile hardware limitations and graphical optimization techniques.
+
+Study games such as, but do not limit your research to:
+
+- Dark War: Survival
+- Last War: Survival
+- Whiteout Survival
+- Kingshot
+- State of Survival
+- Last Day on Earth
+- Last Fortress: Underground
+- Age of Origins
+- Dead Ahead: Zombie Warfare
+- Brawl Stars
+- Clash of Clans
+- Squad Busters
+- Free Fire
+- Other relevant and currently trending titles discovered during research
+
+Search official websites, Google Play, Apple App Store, Steam, YouTube gameplay footage, ArtStation, Behance, Reddit, gaming communities, industry reports and professional game development resources.
+
+Use actual gameplay references, not just promotional advertisements.
+
+Distinguish verified market information from subjective design recommendations.
+
+Provide citations, source links, publication dates and explanations of why each major finding matters.
+
+Do not assume that high downloads or revenue automatically prove that a particular art style is superior.
+
+## 4. Creative freedom and art direction
+
+You have substantial creative freedom.
+
+Do not begin with a predetermined colour palette, rendering style, character proportions, lighting direction, material treatment or fixed artistic identity.
+
+Discover the strongest creative direction through research and experimentation.
+
+The broad preference is for stylized, game-like characters and infected enemies rather than photorealistic humans or excessively realistic horror zombies.
+
+However, independently explore different interpretations and levels of stylization.
+
+The game should:
+
+- Look like a professionally developed video game.
+- Have memorable and original characters.
+- Appeal to an international audience.
+- Avoid generic AI-generated visual characteristics.
+- Avoid excessively realistic human faces.
+- Avoid unnecessary gore.
+- Avoid childish or cheap-looking artwork.
+- Avoid repetitive asset-pack aesthetics.
+- Have excellent gameplay readability.
+- Maintain consistent visual quality across every asset.
+- Be capable of running smoothly on mobile devices.
+
+The environments and vehicles do not necessarily need the same degree of stylization as the characters. Investigate how different approaches can coexist within a unified artistic identity.
+
+Make creative decisions based on research, technical feasibility and visual quality.
+
+## 5. Mandatory design exploration and approval stage
+
+IMPORTANT: DO NOT immediately produce the complete game asset library.
+
+First, develop five substantially different, research-backed artistic directions.
+
+Each direction must have its own visual identity rather than being a simple recolouring of another direction.
+
+For each direction, create a demonstration package containing:
+
+1. One male survivor.
+2. One female survivor.
+3. One standard infected enemy.
+4. One special infected enemy.
+5. One survival vehicle.
+6. One small environment.
+7. One actual gameplay-style portrait mobile screen.
+8. One character selection or upgrade screen.
+9. One small visual reference board showing the proposed artistic identity.
+
+Show how characters and enemies would actually appear during gameplay at normal mobile screen sizes.
+
+For every direction, explain:
+
+- Research supporting the direction.
+- Potential worldwide audience appeal.
+- Originality and brand identity.
+- Character readability.
+- Animation possibilities.
+- Expected production difficulty.
+- Mobile performance implications.
+- Suitability for Blender and Godot.
+- Estimated asset production requirements.
+- Advantages and disadvantages.
+
+Generate separate, high-resolution images for the most important demonstrations.
+
+Do not combine everything into one crowded promotional poster.
+
+Use consistent poses, camera angles and comparable scenes when presenting competing directions so their differences are easy to evaluate.
+
+Recommend the strongest direction, but allow me to make the final selection.
+
+STOP after presenting these five demonstration packages.
+
+Wait for my explicit approval before proceeding with complete character, enemy, vehicle, environment, UI or production asset creation.
+
+If I request changes or combinations of multiple directions, create revised demos and wait again for approval.
+
+## 6. Phase Two — Five original playable characters
+
+Only begin this phase after art direction approval.
+
+Design five highly distinctive original playable survivor characters.
+
+Independently determine their names, backgrounds, personalities, appearances, clothing, abilities, equipment and roles.
+
+Research successful character design principles and create a balanced cast that appeals to an international audience.
+
+Avoid creating five visually similar military characters.
+
+Each character should have a unique:
+
+- Silhouette
+- Personality
+- Combat or support role
+- Body shape
+- Facial identity
+- Outfit
+- Equipment
+- Animation language
+- Gameplay ability
+- Progression system
+- Visual identity
+
+Explore useful roles such as leadership, scouting, engineering, combat, rescue and medical support, but improve or replace these roles when better creative ideas are discovered.
+
+For every character, produce:
+
+### Concept design
+
+- Full-body character illustration
+- Character portrait
+- Front view
+- Back view
+- Left and right side views
+- Three-quarter view
+- Orthographic turnaround sheet
+- Neutral A-pose or T-pose
+- Facial expression sheet
+- Equipment breakdown
+- Clothing and material breakdown
+- Character proportions
+- Height and scale reference
+- Alternative outfits
+- Progressive visual upgrade designs
+- Actual gameplay-scale preview
+
+### Character animations
+
+Plan and, where supported, produce:
+
+- Idle
+- Walking
+- Running
+- Sprinting
+- Combat idle
+- Attack
+- Equipment interaction
+- Reload or recovery where applicable
+- Taking damage
+- Dodging
+- Special ability
+- Rescuing survivors
+- Entering a vehicle
+- Victory
+- Defeat
+
+Maintain consistent character identity across every generated view and asset.
+
+## 7. Phase Three — Twelve original infected enemy types
+
+Design twelve distinct infected enemy types with unique appearances and gameplay behaviours.
+
+They must not simply be the same zombie model with different clothing or colours.
+
+Research creature design, enemy readability, combat encounters and successful survival game mechanics.
+
+Explore enemy roles such as:
+
+1. Standard infected
+2. Fast infected
+3. Heavy infected
+4. Armoured infected
+5. Ranged infected
+6. Ambush infected
+7. Climbing infected
+8. Swarm-controlling infected
+9. Unstable mutant
+10. Support or infection-spreading enemy
+11. Elite infected
+12. Major boss creature
+
+These are suggestions, not mandatory final concepts. Replace or improve them with more original ideas where appropriate.
+
+Every enemy must have a distinct silhouette and recognizable behaviour that players can understand quickly.
+
+The infected should feel dangerous and memorable without relying on excessive gore or photorealistic horror.
+
+For each enemy, produce:
+
+- Original name
+- Creature description
+- Mutation or fictional infection concept
+- Gameplay role
+- Strengths and weaknesses
+- Combat behaviour
+- Movement patterns
+- Attack telegraphs
+- Special abilities
+- Concept illustration
+- Front, back and side views
+- Three-quarter views
+- Orthographic turnaround
+- Size comparison
+- Material and texture references
+- Animation requirements
+- Damage feedback
+- Defeat animation concept
+- Associated sound and visual effects
+- Gameplay camera preview
+
+Design increasingly challenging enemy encounters that encourage convoy formation changes and meaningful player decisions.
+
+Create a complete enemy lineup showing all twelve types together at consistent scale.
+
+## 8. Phase Four — Vehicle and convoy design
+
+Design an original family of survival vehicles that fits the approved artistic direction.
+
+Research real vehicle functionality, successful game vehicle designs and mobile gameplay readability.
+
+Explore:
+
+- Starter pickup vehicle
+- Scout vehicle
+- Armoured transport
+- Medical rescue vehicle
+- Resource transport
+- Heavy combat vehicle
+- Engineering and repair vehicle
+- Mobile command vehicle
+- Advanced survival vehicle
+- Endgame mobile fortress
+
+Determine the final vehicle lineup creatively.
+
+Each vehicle must have a distinct gameplay purpose.
+
+Create meaningful visual progression so upgrades visibly change the vehicle rather than only increasing numerical statistics.
+
+Produce:
+
+- Vehicle concept illustrations
+- Orthographic blueprints
+- Front, rear, side and top views
+- Three-quarter renders
+- Modular component designs
+- Wheel and suspension designs
+- Armour variations
+- Equipment attachments
+- Vehicle damage states
+- Upgrade stages
+- Interior concepts where necessary
+- Animation references
+- Gameplay-scale previews
+- Production-ready model requirements
+
+Design visually satisfying convoy formations that support different gameplay strategies.
+
+## 9. Phase Five — Environment and world design
+
+Develop an original post-apocalyptic world.
+
+Research worldwide environmental design trends and identify locations that create strong visual variety and memorable gameplay.
+
+Potential environments may include:
+
+- Abandoned cities
+- Industrial districts
+- Forest roads
+- Desert settlements
+- Mountain highways
+- Flooded regions
+- Abandoned villages
+- Underground facilities
+- Destroyed infrastructure
+- Survivor settlements
+
+Do not automatically adopt these environments. Develop the strongest original world structure based on research.
+
+Create:
+
+- Environmental concept art
+- Playable mission layouts
+- World maps
+- Modular buildings
+- Roads and intersections
+- Bridges
+- Terrain assets
+- Vegetation
+- Environmental obstacles
+- Destructible objects
+- Weather effects
+- Day and night lighting
+- Abandoned vehicles
+- Resource collection locations
+- Rescue locations
+- Boss arenas
+- Environmental storytelling elements
+
+All environments must consider the actual gameplay camera, mobile performance and modular asset reuse.
+
+Avoid unnecessary detail that cannot be seen by players during normal gameplay.
+
+## 10. Phase Six — Settlement and base design
+
+Develop a survivor settlement that visibly evolves as players progress.
+
+Research satisfying base-building systems and original architectural approaches.
+
+Design functional structures such as:
+
+- Headquarters
+- Vehicle garage
+- Medical station
+- Survivor housing
+- Workshop
+- Resource storage
+- Power generation
+- Food production
+- Defensive structures
+- Research facilities
+- Communication centre
+
+Determine the final structure list based on gameplay requirements.
+
+Create multiple upgrade stages for important structures.
+
+Show how the settlement evolves from a small temporary shelter into an established survivor community.
+
+Produce modular 3D asset plans, construction animations, environmental details and gameplay layouts.
+
+## 11. Phase Seven — Professional game UI/UX design
+
+Create an original, production-quality mobile game interface.
+
+Research current mobile gaming interface trends and successful game interaction patterns.
+
+Do not make the game look like a conventional productivity application or generic AI-generated dashboard.
+
+Design:
+
+- Splash screen
+- Main menu
+- Loading screen
+- Onboarding
+- Headquarters interface
+- World map
+- Mission selection
+- Live combat HUD
+- Character selection
+- Character upgrades
+- Vehicle garage
+- Vehicle customization
+- Convoy formation editor
+- Inventory
+- Equipment management
+- Resource management
+- Mission rewards
+- Victory and defeat screens
+- Settings
+- Accessibility options
+- Pause menu
+- Boss encounters
+- Notifications
+- Future event interfaces
+
+Prioritize:
+
+- One-handed controls
+- Clear visual hierarchy
+- Excellent typography
+- Responsive animations
+- Minimal gameplay obstruction
+- Easy-to-understand controls
+- Consistent iconography
+- Accessibility
+- Support for multiple screen sizes
+- English and Hindi localization compatibility
+
+Generate individual full-resolution mobile screen mockups.
+
+Where tools permit, create editable UI components, SVG icons, transparent PNG assets, nine-slice textures, theme resources and Godot-compatible interface scenes.
+
+Do not deliver only flattened interface screenshots.
+
+## 12. Phase Eight — Branding and marketing assets
+
+After approval of the artistic identity, develop an original game brand.
+
+Research potential names for worldwide commercial release.
+
+Check:
+
+- Google Play
+- Apple App Store
+- Steam
+- itch.io
+- General web search
+- Relevant domain names
+- WIPO trademark database
+- Indian trademark database
+- USPTO trademark database
+- Other relevant trademark resources
+
+Search for similar spellings, pronunciations and related game titles.
+
+Clearly distinguish preliminary name availability searches from professional legal trademark clearance.
+
+Do not claim a name is legally guaranteed to be available.
+
+Create:
+
+- Game name proposals
+- Logo variations
+- App icon concepts
+- Wordmarks
+- Splash screen
+- Brand guidelines
+- Typography system
+- Promotional banners
+- App store screenshots
+- Social media graphics
+- Trailer storyboard
+- Gameplay advertising concepts
+
+Marketing images must accurately represent achievable gameplay.
+
+## 13. Phase Nine — Actual production-ready 3D asset creation
+
+IMPORTANT: Concept images are not 3D models.
+
+Where the available tools support actual file creation, produce usable production assets rather than images pretending to be game assets.
+
+Create assets suitable for Blender and Godot.
+
+Required formats where applicable:
+
+- .blend
+- .glb
+- .gltf
+- .fbx
+- .obj
+- .png
+- .svg
+- .tscn
+- .tres
+- .gd
+
+Prefer GLB/glTF for transferring 3D assets from Blender into Godot.
+
+Each production-ready model should include appropriate:
+
+- Clean topology
+- Consistent real-world scale
+- UV mapping
+- Texture coordinates
+- Material assignments
+- Correct surface normals
+- Proper object origins
+- Naming conventions
+- Organized hierarchy
+- Optimized geometry
+- Collision meshes
+- Skeletal rigging
+- Skin weights
+- Animation clips
+- Levels of detail where beneficial
+
+Determine suitable polygon counts and texture resolutions through mobile performance research and testing.
+
+Do not simply maximize polygon counts or use unnecessarily large textures.
+
+For materials, produce relevant physically based rendering maps where appropriate:
+
+- Base colour
+- Normal
+- Roughness
+- Metallic
+- Ambient occlusion
+- Emission
+
+Use shared materials, texture atlases, compressed textures and reusable modular components where appropriate.
+
+For characters and creatures, prioritize clean deformable topology and animation compatibility.
+
+For vehicles, keep moving components such as wheels, suspension, doors and other attachments appropriately separated.
+
+For environments, prioritize modular construction, instancing and efficient rendering.
+
+## 14. Blender automation
+
+Where direct 3D asset generation is unavailable, create complete executable Blender Python scripts that can generate or assemble actual assets.
+
+Scripts should:
+
+- Work with a specified compatible Blender version.
+- Generate usable geometry.
+- Organize collections.
+- Assign materials.
+- Apply correct transformations.
+- Establish object origins.
+- Create rigs where feasible.
+- Set up cameras and lighting.
+- Generate preview renders.
+- Export Godot-compatible GLB files.
+- Save .blend project files.
+
+Include clear beginner-friendly execution instructions.
+
+Use reference images only as reference images.
+
+Never claim that an image, approximate primitive model or untested script is a finished production-ready character.
+
+If high-quality sculpting, retopology, UV work, rigging or manual artistic refinement is still required, explain this clearly.
+
+## 15. Godot Engine integration
+
+Design every asset with actual Godot integration in mind.
+
+Where supported, provide:
+
+- Import-ready GLB models
+- Godot scenes
+- Material resources
+- Character controllers
+- AnimationPlayer configuration
+- AnimationTree configuration
+- Collision shapes
+- Particle systems
+- Shaders
+- UI scenes
+- Theme resources
+- Sample GDScript files
+- Example lighting setups
+- Gameplay camera configuration
+- Mobile rendering settings
+
+Maintain a clean folder structure:
+
+ProjectConvoy/
+  assets/
+    characters/
+    enemies/
+    vehicles/
+    environments/
+    buildings/
+    textures/
+    materials/
+    animations/
+    audio/
+    vfx/
+    ui/
+    branding/
+  scenes/
+  scripts/
+  shaders/
+  resources/
+  documentation/
+  licenses/
+
+Provide exact import instructions and dependencies.
+
+Avoid unnecessary paid plugins or proprietary software.
+
+## 16. Animation and visual effects
+
+Research satisfying mobile game animation and feedback techniques.
+
+Develop:
+
+- Character locomotion
+- Infected movement
+- Vehicle suspension
+- Vehicle movement
+- Convoy formation transitions
+- Combat animations
+- Rescue animations
+- Impact effects
+- Dust effects
+- Smoke effects
+- Environmental particles
+- Weather effects
+- Vehicle destruction
+- Upgrade animations
+- Base construction animations
+- Boss introduction animations
+- Camera transitions
+- UI animations
+- Reward animations
+
+Make animations responsive, readable and satisfying without overwhelming the screen.
+
+Optimize particle effects and shaders for mobile hardware.
+
+## 17. Sound design
+
+Develop an audio identity consistent with the chosen artistic direction.
+
+Research and design:
+
+- Background music
+- Ambient environmental audio
+- Vehicle engine sounds
+- Footsteps
+- Infected vocalizations
+- Combat feedback
+- Impact sounds
+- Rescue feedback
+- Upgrade sounds
+- UI interaction sounds
+- Mission completion sounds
+- Boss encounter audio
+
+Use original, generated-with-appropriate-rights or properly licensed audio.
+
+Do not copy music or sound effects from existing games.
+
+Provide suitable WAV or OGG files where supported.
+
+## 18. Copyright, trademarks and licensing
+
+Project Convoy must have an independently developed creative identity.
+
+Existing games may be studied for market research and general design principles, but never directly copy:
+
+- Characters
+- Creature designs
+- Vehicle artwork
+- Logos
+- Game names
+- Distinctive interface artwork
+- Source code
+- Models
+- Textures
+- Animations
+- Music
+- Sound effects
+- Storylines
+- Promotional images
+
+Research free and commercially usable asset sources.
+
+Prioritize original assets, CC0 assets and appropriately licensed open-source resources.
+
+Verify individual asset licenses rather than assuming an entire website is commercially safe.
+
+Maintain:
+
+- THIRD_PARTY_NOTICES.md
+- ASSET_LICENSES.md
+- Asset source URLs
+- Creator names
+- License information
+- Generation records where applicable
+- Modification history
+- Attribution requirements
+
+Do not assume that all AI-generated assets have guaranteed copyright protection or commercial-use clearance.
+
+Do not use paid assets without explicit permission.
+
+Report potential intellectual property risks rather than claiming legal certainty.
+
+## 19. Performance and quality requirements
+
+The final game must balance attractive graphics with practical mobile performance.
+
+Research and test:
+
+- Polygon budgets
+- Draw calls
+- Texture memory
+- GPU usage
+- CPU usage
+- RAM consumption
+- Loading times
+- Shader complexity
+- Particle counts
+- Skeletal animation performance
+- Object pooling
+- Asset instancing
+- Lighting optimization
+- Battery consumption
+- Thermal behaviour
+
+Target stable 30 FPS on suitable budget Android devices and 60 FPS on suitable mid-range or higher-end devices.
+
+Treat these as performance goals, not guarantees.
+
+Produce scalable graphics settings.
+
+Prioritize excellent visual composition, animation, material quality, lighting and artistic consistency rather than brute-force graphical complexity.
+
+## 20. Asset quality assurance
+
+Before declaring any asset production-ready, verify where technically possible:
+
+- Correct file format
+- Successful Blender import
+- Successful Godot import
+- Correct orientation
+- Correct scale
+- Missing textures
+- Broken materials
+- Invalid geometry
+- Animation compatibility
+- Rig deformation
+- Collision behaviour
+- Visual consistency
+- Copyright and licensing records
+- Mobile performance implications
+
+Distinguish clearly between:
+
+- Concept approved
+- Prototype asset
+- Model generated
+- Textured model
+- Rigged model
+- Animated model
+- Engine-tested asset
+- Production-ready asset
+
+Do not claim testing has been completed unless it has actually been performed.
+
+## 21. Mandatory final production deliverables
+
+After the necessary approvals, organize the project into:
+
+1. Market research report
+2. Art direction bible
+3. Game design document
+4. Five playable character asset packages
+5. Twelve infected enemy asset packages
+6. Vehicle asset library
+7. Environment asset library
+8. Settlement building asset library
+9. Complete UI/UX design system
+10. Branding asset package
+11. Animation library
+12. Visual effects library
+13. Audio asset library
+14. Blender source files and automation scripts
+15. Godot-compatible assets and scenes
+16. Technical integration documentation
+17. Asset licensing records
+18. Optimization and quality assurance report
+19. Beginner-friendly implementation instructions
+
+If a requested file cannot actually be generated with the available tools, identify the limitation and provide the best practical alternative.
+
+Never invent files, asset download links, successful exports or completed engine testing.
+
+## 22. Execution instructions — start here
+
+Begin ONLY with Phase One and the mandatory design exploration stage.
+
+Perform comprehensive worldwide research first.
+
+Then create five original, visually distinct design directions with comparable visual demonstrations.
+
+Do not finalize the game name.
+
+Do not finalize the colour palette.
+
+Do not finalize the character style.
+
+Do not finalize the infected style.
+
+Do not produce all five characters or twelve infected enemies yet.
+
+Do not start full game development yet.
+
+Present your research findings, creative reasoning and visual demonstrations.
+
+Allow me to compare the five directions and select, reject, combine or modify them.
+
+Wait for my explicit approval before continuing to full production.
+
+The objective is not to imitate another successful game.
+
+The objective is to create an original, exceptionally polished, visually memorable, globally appealing mobile game that players genuinely enjoy and that can realistically be developed using Blender, Godot and free tools.
+
+Think like an award-winning professional game studio.
+
+Research deeply. Experiment creatively. Prioritize quality over quantity. Be technically accurate. Be original.
+
+Begin now with worldwide market research and the five visual design demonstrations.

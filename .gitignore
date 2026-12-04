@@ -1,0 +1,7 @@
+.godot/
+*.translation
+*.blend1
+*.tmp
+*.zip
+.env
+*.keystore

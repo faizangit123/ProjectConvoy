@@ -1,0 +1,178 @@
+{
+  "assets/environments/supply_cache.glb": {
+    "meshes": 1,
+    "triangles": 12
+  },
+  "assets/environments/crate.glb": {
+    "meshes": 1,
+    "triangles": 12
+  },
+  "assets/environments/road.glb": {
+    "meshes": 1,
+    "triangles": 12
+  },
+  "assets/environments/container.glb": {
+    "meshes": 1,
+    "triangles": 12
+  },
+  "assets/environments/concrete_wall.glb": {
+    "meshes": 1,
+    "triangles": 12
+  },
+  "assets/environments/barrier.glb": {
+    "meshes": 1,
+    "triangles": 12
+  },
+  "assets/buildings/clinic.glb": {
+    "meshes": 4,
+    "triangles": 48
+  },
+  "assets/buildings/watchtower.glb": {
+    "meshes": 5,
+    "triangles": 80
+  },
+  "assets/buildings/housing.glb": {
+    "meshes": 4,
+    "triangles": 48
+  },
+  "assets/buildings/radio.glb": {
+    "meshes": 5,
+    "triangles": 80
+  },
+  "assets/buildings/hq.glb": {
+    "meshes": 4,
+    "triangles": 48
+  },
+  "assets/buildings/storage.glb": {
+    "meshes": 4,
+    "triangles": 48
+  },
+  "assets/buildings/farm.glb": {
+    "meshes": 8,
+    "triangles": 96
+  },
+  "assets/buildings/workshop.glb": {
+    "meshes": 4,
+    "triangles": 48
+  },
+  "assets/buildings/garage.glb": {
+    "meshes": 4,
+    "triangles": 48
+  },
+  "assets/buildings/power.glb": {
+    "meshes": 4,
+    "triangles": 48
+  },
+  "assets/buildings/research.glb": {
+    "meshes": 4,
+    "triangles": 48
+  },
+  "assets/enemies/spitter.glb": {
+    "meshes": 20,
+    "triangles": 3172
+  },
+  "assets/enemies/bomber.glb": {
+    "meshes": 20,
+    "triangles": 3172
+  },
+  "assets/enemies/armored.glb": {
+    "meshes": 18,
+    "triangles": 2224
+  },
+  "assets/enemies/stalker.glb": {
+    "meshes": 17,
+    "triangles": 2212
+  },
+  "assets/enemies/runner.glb": {
+    "meshes": 17,
+    "triangles": 2212
+  },
+  "assets/enemies/walker.glb": {
+    "meshes": 17,
+    "triangles": 2212
+  },
+  "assets/enemies/crawler.glb": {
+    "meshes": 17,
+    "triangles": 2212
+  },
+  "assets/enemies/leaper.glb": {
+    "meshes": 19,
+    "triangles": 2276
+  },
+  "assets/enemies/bruiser.glb": {
+    "meshes": 17,
+    "triangles": 2212
+  },
+  "assets/enemies/overlord.glb": {
+    "meshes": 21,
+    "triangles": 3184
+  },
+  "assets/enemies/screamer.glb": {
+    "meshes": 18,
+    "triangles": 2532
+  },
+  "assets/enemies/spore_caster.glb": {
+    "meshes": 21,
+    "triangles": 3492
+  },
+  "assets/characters/blaze.glb": {
+    "meshes": 20,
+    "triangles": 1940
+  },
+  "assets/characters/rex.glb": {
+    "meshes": 20,
+    "triangles": 2248
+  },
+  "assets/characters/mason.glb": {
+    "meshes": 58,
+    "triangles": 9140
+  },
+  "assets/characters/elena.glb": {
+    "meshes": 20,
+    "triangles": 1940
+  },
+  "assets/characters/nova.glb": {
+    "meshes": 20,
+    "triangles": 2248
+  },
+  "assets/vehicles/advanced_rover.glb": {
+    "meshes": 19,
+    "triangles": 408
+  },
+  "assets/vehicles/repair_truck.glb": {
+    "meshes": 19,
+    "triangles": 408
+  },
+  "assets/vehicles/armored_transport.glb": {
+    "meshes": 17,
+    "triangles": 364
+  },
+  "assets/vehicles/medical_van.glb": {
+    "meshes": 17,
+    "triangles": 364
+  },
+  "assets/vehicles/pickup.glb": {
+    "meshes": 18,
+    "triangles": 376
+  },
+  "assets/vehicles/supply_truck.glb": {
+    "meshes": 18,
+    "triangles": 376
+  },
+  "assets/vehicles/command_rv.glb": {
+    "meshes": 18,
+    "triangles": 396
+  },
+  "assets/vehicles/battle_truck.glb": {
+    "meshes": 19,
+    "triangles": 388
+  },
+  "assets/vehicles/scout.glb": {
+    "meshes": 19,
+    "triangles": 408
+  },
+  "assets/vehicles/mobile_fortress.glb": {
+    "meshes": 17,
+    "triangles": 364
+  }
+}
