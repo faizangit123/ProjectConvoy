@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Animate Mason’s Rally signal on the pickup and show the active buff countdown before the ability cooldown.
+
 - Restore vehicle, infected and supply-cache colors under the expedition lighting.
 
 - Give Road to Safehouse three roadside landmarks, matching HUD objectives, and staged Walker, Runner and Bruiser encounters.

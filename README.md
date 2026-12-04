@@ -34,3 +34,5 @@ blender --background --factory-startup --python-exit-code 1 --python tools/impor
 The script writes a sibling `ProjectConvoy_Blender` directory and can replace previous exports. Preserve any edited source files before rerunning it. `tools/generate_models.py` regenerates the original GLBs and uses NumPy and trimesh. Mason's convex hull generation also requires SciPy. It also replaces Mason. Run `tools/refine_mason.py` afterward to recreate the refined blockout.
 
 See the [game design](GAME_DESIGN.md), [art bible](ART_BIBLE.md), [asset tracker](ASSET_TRACKER.md) and [roadmap](ROADMAP.md).
+
+Open `art_source/mason.blend` in Blender to edit the poseable commander. In Object Mode, select MasonRig and scrub frames 1–33 to see the Rally signal. To rebuild the rig and its GLB from the static Mason blockout, run `blender --background --factory-startup --python-exit-code 1 --python tools/rig_mason.py` from the repository. This rebuild replaces both rig asset files.

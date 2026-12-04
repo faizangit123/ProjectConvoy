@@ -1,10 +1,10 @@
 # Asset tracker
 
-All 44 GLBs imported in Godot and converted to editable Blender scenes. Expedition assets loaded from active preloads are marked below. The available geometry is static prototype work. Production UVs, textures, rigs, skinning and animations remain open for the character and enemy rosters.
+The 44 original GLBs imported in Godot and converted to editable Blender scenes. Expedition assets loaded from active preloads are marked below. An additional playable Mason GLB adds a prototype rig and one animation clip. Production UVs, textures, rigs, skinning and animations remain open for the character and enemy rosters.
 
 | Family | Assets | Current use |
 | --- | --- | --- |
-| Crew | Mason, Elena, Rex, Nova, Blaze | All five preloaded. Mason is the refined blockout. |
+| Crew | Mason, Elena, Rex, Nova, Blaze | All five preloaded. Mason uses the rigged playable GLB. His original static GLB supplies the geometry. |
 | Infected | Walker, Runner, Bruiser, Spitter, Crawler, Screamer, Bomber, Stalker, Armored, Leaper, Spore Caster, Overlord | All twelve preloaded. Last Stand exercises Overlord. |
 | Active vehicles | Pickup, Scout | Starter and escort in each expedition. |
 | Planned vehicles | Advanced Rover, Armored Transport, Battle Truck, Command RV, Medical Van, Mobile Fortress, Repair Truck, Supply Truck | Static GLBs. Garage upgrades currently affect stats. |
@@ -16,3 +16,5 @@ All 44 GLBs imported in Godot and converted to editable Blender scenes. Expediti
 The Blender conversion batch writes editable copies to a sibling directory. The tracked originals remain the GLBs. See [asset licenses](licenses/ASSET_LICENSES.md) for provenance and [third-party notices](licenses/THIRD_PARTY_NOTICES.md) for tooling.
 
 All 44 GLBs use corrected linear glTF base-color factors derived from the original palette. Mason’s nonmetal surfaces use zero metallic response.
+
+Mason’s editable rig is stored in `art_source/mason.blend`. The runtime asset is `assets/playable/mason.glb`. The signal clip uses rigidly weighted pieces, with 13 bones and one skinned mesh.

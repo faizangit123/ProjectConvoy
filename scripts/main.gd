@@ -31,7 +31,7 @@ var objective: Label
 var convoy_status: Label
 var rng := RandomNumberGenerator.new()
 const HERO_NAMES = ["Mason", "Elena", "Rex", "Nova", "Blaze"]
-const HERO_SCENES = [preload("res://assets/characters/mason.glb"), preload("res://assets/characters/elena.glb"), preload("res://assets/characters/rex.glb"), preload("res://assets/characters/nova.glb"), preload("res://assets/characters/blaze.glb")]
+const HERO_SCENES = [preload("res://assets/playable/mason.glb"), preload("res://assets/characters/elena.glb"), preload("res://assets/characters/rex.glb"), preload("res://assets/characters/nova.glb"), preload("res://assets/characters/blaze.glb")]
 const HERO_ABILITIES = ["Rally", "Triage", "Repair", "Recon", "Guard"]
 const MISSION_NAMES = ["Road to Safehouse", "Industrial Crossing", "Last Stand"]
 const MISSION_LENGTHS = [260.0, 340.0, 420.0]
@@ -54,6 +54,7 @@ var menu: PanelContainer
 var menu_body: VBoxContainer
 var ui_root: Control
 var combat_hud: Control
+var rally_animation: AnimationPlayer
 var leader: Node3D
 var shots: AudioStreamPlayer
 var pickup_sound: AudioStreamPlayer
@@ -92,6 +93,9 @@ func _ready() -> void:
 	leader.scale = Vector3.ONE * 0.75
 	leader.position = Vector3(0, 1.35, 0.75)
 	player.add_child(leader)
+	if hero == 0:
+		rally_animation = leader.find_children("*", "AnimationPlayer", true, false)[0]
+		rally_animation.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 24.0
@@ -187,8 +191,13 @@ func spawn_enemy(force_kind: int = -1) -> void:
 func _physics_process(delta: float) -> void:
 	if ended or not started or paused_run:
 		return
+	if rally_animation and rally_animation.is_playing():
+		rally_animation.advance(delta)
 	ability_cd = maxf(0,ability_cd-delta)
+	var rally_was_active := hero == 0 and ability_time > 0.0
 	ability_time = maxf(0,ability_time-delta)
+	if rally_was_active and ability_time == 0.0:
+		ability_button.remove_theme_color_override("font_disabled_color")
 	var steer := Input.get_axis("ui_left","ui_right") + drag_steer
 	if hold_left or Input.is_physical_key_pressed(KEY_A): steer -= 1.0
 	if hold_right or Input.is_physical_key_pressed(KEY_D): steer += 1.0
@@ -393,6 +402,8 @@ func update_hud() -> void:
 	objective.text = "%s   %d / %d m" % [task, int(minf(distance, mission_length)), int(mission_length)]
 	convoy_status.text = "Hull %d/%d   Caches %d   Rescued %d" % [ceili(maxf(0.0, hp)), int(max_hp), supplies, rescued]
 	ability_button.text = "%ds" % ceili(ability_cd) if ability_cd > 0 else HERO_ABILITIES[hero]
+	if hero == 0 and ability_time > 0.0:
+		ability_button.text = "Rally %ds" % ceili(ability_time)
 	ability_button.disabled = ability_cd > 0
 	health.value = maxf(0,hp)
 
@@ -531,7 +542,10 @@ func use_ability() -> void:
 		return
 	ability_cd = 20.0
 	ability_time = 6.0
-	if hero == 1:
+	if hero == 0:
+		rally_animation.play("Rally")
+		ability_button.add_theme_color_override("font_disabled_color", Color("ffd586"))
+	elif hero == 1:
 		hp = minf(max_hp,hp+25.0)
 	elif hero == 2:
 		hp = minf(max_hp,hp+40.0)

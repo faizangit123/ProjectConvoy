@@ -75,11 +75,24 @@ func run() -> void:
 	check(game.wedge and formation.text == "WEDGE", "formation switches to wedge")
 	game.ability_button.pressed.emit()
 	check(game.ability_cd > 0.0 and game.ability_time > 0.0, "Mason activates Rally")
+	var skeleton: Skeleton3D = game.leader.find_children("*", "Skeleton3D", true, false)[0]
+	var arm := skeleton.find_bone("Arm_R")
+	if arm == -1:
+		arm = skeleton.find_bone("Arm.R")
+	check(arm >= 0 and game.rally_animation.current_animation == "Rally", "Rally starts on Mason's rig")
+	if arm >= 0:
+		var rest := skeleton.get_bone_pose_rotation(arm)
+		for tick in range(25):
+			await physics_frame
+		check(rest.angle_to(skeleton.get_bone_pose_rotation(arm)) > 0.5, "Rally visibly raises Mason's arm")
+	check(game.ability_button.text.begins_with("Rally "), "HUD identifies the active Rally buff")
 	game.toggle_pause()
+	var paused_pose: float = game.rally_animation.current_animation_position
 	var paused_distance: float = game.distance
 	await physics_frame
 	await physics_frame
 	check(game.distance == paused_distance and game.paused_run, "pause stops the convoy")
+	check(game.rally_animation.current_animation_position == paused_pose, "Rally pose pauses with the expedition")
 	check(press(game, "ABANDON"), "abandon returns to headquarters")
 	await scene_changed
 	game = current_scene
