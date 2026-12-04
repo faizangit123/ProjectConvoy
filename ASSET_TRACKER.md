@@ -18,3 +18,5 @@ The Blender conversion batch writes editable copies to a sibling directory. The 
 All 44 GLBs use corrected linear glTF base-color factors derived from the original palette. Mason’s nonmetal surfaces use zero metallic response.
 
 Mason’s editable rig is stored in `art_source/mason.blend`. The runtime asset is `assets/playable/mason.glb`. The signal clip uses rigidly weighted pieces, with 13 bones and one skinned mesh.
+
+The Rally clip plays on activation. The combat HUD tracks the boost while it is active, then shows the remaining cooldown.

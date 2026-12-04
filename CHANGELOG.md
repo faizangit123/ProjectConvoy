@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Distinguish Mason’s active Rally countdown from the time until the ability is ready again.
+
 - Animate Mason’s Rally signal on the pickup and show the active buff countdown before the ability cooldown.
 
 - Restore vehicle, infected and supply-cache colors under the expedition lighting.

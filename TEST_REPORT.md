@@ -20,8 +20,14 @@ Validated with Godot 4.7.2 and Blender 4.3.2 on x86-64 Linux.
 
 The campaign automation used deterministic steering, Wedge, available crew abilities and one level each of armor and firepower after the first victory. The last expedition cleared the Overlord gate.
 
-Windows PowerShell validation, manual portrait rendering and touch sessions, Android export, and physical-device performance remain unrun. The combat assertions cover gameplay and save behavior. Visual quality, touch ergonomics and animation require separate play-testing.
+Manual touch sessions, Android export, and physical-device performance remain open. The combat assertions cover gameplay and save behavior. Visual quality, touch ergonomics and animation require separate play-testing.
 
 A 405 × 720 Godot Compatibility renderer capture reproduced the washed-out vehicles. After correcting the glTF color factors and lowering scene lighting, a second capture showed a red pickup, dark wheels, tan escort and orange cache. The 50 campaign assertions also passed with these assets.
 
 Godot imported Mason’s skinned mesh and Rally clip. The campaign checks activate the ability through the HUD, measure arm rotation, verify the active countdown and pause the pose mid-gesture. A Linux Compatibility render confirmed the raised arm on the moving pickup at gameplay and close-up camera distances.
+
+## Windows laptop
+
+Ran `tools/validate_cloud.sh` through Git Bash with the installed Godot 4.7.2 in a temporary project copy with isolated user data. Import and startup passed, and all 56 campaign assertions passed across the three expeditions. The Mason checks cover the active Rally label, the cooldown label and the button becoming available again.
+
+Blender 5.3.0 opened the tracked Mason scene and reported 13 bones and the Rally action. The game opened in the Compatibility renderer for manual play-testing.
