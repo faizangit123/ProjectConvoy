@@ -8,13 +8,13 @@ Validated with Godot 4.7.2 and Blender 4.3.2 on x86-64 Linux.
 | --- | --- |
 | Godot headless import and normal main-scene startup | Passed. Import and startup completed without engine errors. |
 | Headquarters and deployment | Passed. Deploy opened the expedition HUD, advanced the convoy and spawned enemies. |
-| Campaign regression | 47 assertions passed. Tested damaged saves, lockouts, steering release, formation, Rally, pause, abandon, defeat, recruitment unlock, crew selection, upgrades, and saved mission rewards. A scripted controller stepped the existing gameplay loop through all three victories. |
+| Campaign regression | 50 assertions passed, including the first route’s extraction landmark and starting and final objectives. Tested damaged saves, lockouts, steering release, formation, Rally, pause, abandon, defeat, recruitment unlock, crew selection, upgrades, and saved mission rewards. A scripted controller stepped the existing gameplay loop through all three victories. |
 | Blender batch conversion | 44 editable `.blend` files written from the tracked GLBs. |
 | Asset regeneration | Ran both Python generators in a staging directory using Python 3.12, NumPy 2.2.6, SciPy 1.15.3 and trimesh 4.8.3. All 44 original and 44 regenerated GLBs loaded and contained meshes. Regenerated Mason has 58 parts and 9,140 triangles. |
 
 | Expedition | Distance | Hull remaining | Defeated | Caches | Rescued |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Road to Safehouse | 260 m | 95 | 52 | 10 | 3 |
+| Road to Safehouse | 260 m | 100 | 53 | 10 | 3 |
 | Industrial Crossing | 340 m | 104 | 59 | 13 | 3 |
 | Last Stand | 420 m | 114 | 70 | 17 | 3 |
 

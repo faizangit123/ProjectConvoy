@@ -10,6 +10,8 @@ Project Convoy is an offline, portrait survival game for Android. The player ste
 | Industrial Crossing | 340 m | Victory unlocks Last Stand. |
 | Last Stand | 420 m | Extraction requires defeating the Overlord. Regular waves end when the boss arrives. Existing enemies remain active. |
 
+Road to Safehouse starts with Walkers. Passing the checkpoint introduces Runners to the spawn pool. Passing the freight yard adds Bruisers for the approach to the watchtower.
+
 Convoy fire tracks the nearest threat within range. Column follows the lead vehicle. Wedge moves the escort to the side, reduces direct attack damage and bypasses the Armored enemy’s resistance. Caches restore hull. Survivor rescues and combat contribute to salvage. Defeat banks earned salvage without unlocking an expedition. Abandoning banks none. The garage sells hull and firepower upgrades. Crew recruitment and the selected expedition persist locally.
 
 | Survivor | Prototype ability |

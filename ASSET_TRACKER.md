@@ -8,8 +8,8 @@ All 44 GLBs imported in Godot and converted to editable Blender scenes. Expediti
 | Infected | Walker, Runner, Bruiser, Spitter, Crawler, Screamer, Bomber, Stalker, Armored, Leaper, Spore Caster, Overlord | All twelve preloaded. Last Stand exercises Overlord. |
 | Active vehicles | Pickup, Scout | Starter and escort in each expedition. |
 | Planned vehicles | Advanced Rover, Armored Transport, Battle Truck, Command RV, Medical Van, Mobile Fortress, Repair Truck, Supply Truck | Static GLBs. Garage upgrades currently affect stats. |
-| Settlement | Clinic, Farm, Garage, Housing, HQ, Power, Radio, Research, Storage, Watchtower, Workshop | Static GLBs. Headquarters currently uses a menu. |
-| Roadside props | Barrier, Concrete Wall, Container, Crate, Road, Supply Cache | Supply Cache is active. The road and other roadside scenery are generated in gameplay. |
+| Settlement | Clinic, Farm, Garage, Housing, HQ, Power, Radio, Research, Storage, Watchtower, Workshop | Static GLBs. Watchtower marks the safehouse gate. Headquarters currently uses a menu. |
+| Roadside props | Barrier, Concrete Wall, Container, Crate, Road, Supply Cache | Supply Cache, Barrier, Container and Crate are active. The road and other roadside scenery are generated in gameplay. |
 | Audio | Pickup, Shot | Two original synthesized prototype cues loaded by the game. |
 | Artwork | Interface, Mason, Roster, World | Four concept reference boards. Production portraits, icons and branding remain planned. |
 

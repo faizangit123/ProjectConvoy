@@ -100,7 +100,12 @@ func run() -> void:
 	for mission in range(3):
 		check(game.mission == mission, "mission %d selected" % (mission + 1))
 		check(press(game, "DEPLOY"), "mission %d deployed" % (mission + 1))
+		if mission == 0:
+			check(game.has_node("SafehouseRoute/Safehouse/Gatehouse"), "extraction landmark loads")
+			check(game.objective.text.begins_with("Pass the checkpoint"), "first checkpoint objective")
 		await play_mission(game)
+		if mission == 0:
+			check(game.objective.text.begins_with("Reach the safehouse"), "final safehouse objective")
 		check(game.ended and game.hp > 0.0, "mission %d completed with hull remaining" % (mission + 1))
 		check(game.kills > 0 and game.supplies > 0 and game.rescued > 0,
 				"mission %d combat, caches, and rescue" % (mission + 1))

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Give Road to Safehouse three roadside landmarks, matching HUD objectives, and staged Walker, Runner and Bruiser encounters.
 - Recover valid campaign fields from partially damaged saves and write replacement saves through a temporary file.
 - Clear drag steering on touch release, pause and focus loss.
 - Show objectives, hull, collected caches and rescues in the expedition HUD.

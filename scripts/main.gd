@@ -7,6 +7,8 @@ const RUNNER = preload("res://assets/enemies/runner.glb")
 const BRUISER = preload("res://assets/enemies/bruiser.glb")
 const CACHE = preload("res://assets/environments/supply_cache.glb")
 const CampaignProfile = preload("res://scripts/campaign_profile.gd")
+const SAFEHOUSE_ROUTE = preload("res://scenes/safehouse_route.tscn")
+var safehouse_route: Node3D
 var player: Node3D
 var escort: Node3D
 var camera: Camera3D
@@ -102,6 +104,9 @@ func _ready() -> void:
 	for i in range(3):
 		var survivor := make_actor(HERO_SCENES[(i+1)%5], Vector3(rng.randf_range(-2.5,2.5),0,-55.0-i*65.0))
 		rescue_nodes.append(survivor)
+	if mission == 0:
+		safehouse_route = SAFEHOUSE_ROUTE.instantiate()
+		add_child(safehouse_route)
 	build_hud()
 	setup_audio()
 	update_hud()
@@ -162,8 +167,15 @@ func spawn_cache(z: float) -> void:
 	var item := make_actor(CACHE, Vector3(rng.randf_range(-2.7,2.7),0,z))
 	caches.append(item)
 
+func safehouse_stage() -> int:
+	if distance < -safehouse_route.get_node("Checkpoint").position.z:
+		return 0
+	if distance < -safehouse_route.get_node("FreightYard").position.z:
+		return 1
+	return 2
+
 func spawn_enemy(force_kind: int = -1) -> void:
-	var cap: int = [4, 8, 10][mission]
+	var cap: int = safehouse_stage() if mission == 0 else (8 if mission == 1 else 10)
 	var kind := rng.randi_range(0,cap)
 	if rng.randf() < 0.4:
 		kind = 0
@@ -374,7 +386,9 @@ func make_button(parent: Control, text: String) -> Button:
 func update_hud() -> void:
 	hud.text = "%s  |  %s" % [MISSION_NAMES[mission], HERO_NAMES[hero]]
 	var task := "Reach the extraction point"
-	if mission == 2 and boss_spawned and not boss_defeated:
+	if mission == 0:
+		task = ["Pass the checkpoint", "Cross the freight yard", "Reach the safehouse"][safehouse_stage()]
+	elif mission == 2 and boss_spawned and not boss_defeated:
 		task = "Defeat the Overlord"
 	objective.text = "%s   %d / %d m" % [task, int(minf(distance, mission_length)), int(mission_length)]
 	convoy_status.text = "Hull %d/%d   Caches %d   Rescued %d" % [ceili(maxf(0.0, hp)), int(max_hp), supplies, rescued]

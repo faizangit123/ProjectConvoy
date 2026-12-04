@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/barrier.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/environments/container.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/environments/crate.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/buildings/watchtower.glb" id="4"]
+
+[node name="SafehouseRoute" type="Node3D"]
+
+[node name="Checkpoint" type="Node3D" parent="."]
+position = Vector3(0, 0, -60)
+
+[node name="LeftBarrier" parent="Checkpoint" instance=ExtResource("1")]
+position = Vector3(-4.2, 0, 0)
+
+[node name="RightBarrier" parent="Checkpoint" instance=ExtResource("1")]
+position = Vector3(4.2, 0, 0)
+
+[node name="FreightYard" type="Node3D" parent="."]
+position = Vector3(0, 0, -155)
+
+[node name="Container" parent="FreightYard" instance=ExtResource("2")]
+position = Vector3(5.1, 0, -2)
+
+[node name="Crate" parent="FreightYard" instance=ExtResource("3")]
+position = Vector3(4.2, 0, 2)
+
+[node name="Safehouse" type="Node3D" parent="."]
+position = Vector3(0, 0, -260)
+
+[node name="Gatehouse" parent="Safehouse" instance=ExtResource("4")]
+position = Vector3(-5.2, 0, -1)
+
+[node name="GateBarrier" parent="Safehouse" instance=ExtResource("1")]
+position = Vector3(4.1, 0, 0)
